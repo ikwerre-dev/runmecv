@@ -1,52 +1,99 @@
-<h1 align="center">Welcome to Run Me Cv </h1>
-<p>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.0-blue.svg?cacheSeconds=2592000" />
-  <a href="https://runmecv.vercel.app/" target="_blank">
-    <img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen.svg" />
-  </a>
-  <a href="https://twitter.com/honour_can_code" target="_blank">
-    <img alt="Twitter: honour_can_code" src="https://img.shields.io/twitter/follow/honour_can_code.svg?style=social" />
-  </a>
-</p>
+<div align="center">
 
-> Inspired by laziness to do a resume, I had to cook this for my fellow lazy devs, Feel free to support me!! twitter @honour_can_code
+<img src="public/logo.png" alt="RunMeCV" width="320">
 
-### 🏠 [Homepage](https://runmecv.vercel.app/)
+**Convert your portfolio to a resume.**
 
-### ✨ [Demo](https://runmecv.vercel.app/)
+Paste a link to your site and get a CV written from what's on it.
 
-## Install
+[Try it](https://runmecv.pxxl.pro) · [Run it yourself](#run-it-yourself) · [How it works](#how-it-works)
+
+<img src="src/app/opengraph-image.png" alt="A CV being put together from pieces of a website" width="720">
+
+</div>
+
+I was too lazy to write a resume, so I cooked this for my fellow lazy devs.
+
+## What you get
+
+- **A finished CV** in one of five styles: Google, Apple, ATS-Friendly, Academic or Executive.
+- **Aimed at your field:** tech, finance, healthcare, education or creative.
+- **A review of your site**, with a score. It's on by default, and you can turn it off.
+- **A PDF with real, selectable text**, saved from your browser's print window.
+- **The CV as JSON**, if you want to use it somewhere else.
+
+AI wrote it, so read it through before you send it to anyone.
+
+## Run it yourself
+
+You need Node.js 20.9 or newer and a [Cencori](https://cencori.com) API key.
 
 ```sh
+git clone https://github.com/ikwerre-dev/runmecv.git
+cd runmecv
 npm install
+cp .env.example .env
 ```
 
-## Usage
+Put your key in `.env`, then start it:
 
 ```sh
-cp .env.example .env   # then fill in the keys
 npm run dev
 ```
 
-You need one key:
+Open http://localhost:3000. No key yet? **See a sample** on the home page still works.
 
-- `CENCORI_API_KEY` from [Cencori](https://cencori.com), which writes the CV. `CENCORI_MODEL` picks the model.
+### Settings
 
-Sites are read by [headless-chicken](https://github.com/ikwerre-dev/headless-chicken). It uses the hosted one unless you set `HEADLESS_CHICKEN_URL` to your own.
+| Variable | Needed | What it does |
+|---|---|---|
+| `CENCORI_API_KEY` | Yes | Writes the CV and the review. |
+| `CENCORI_MODEL` | No | The AI model. Defaults to `gemini-2.5-flash`. |
+| `HEADLESS_CHICKEN_URL` | No | The browser that reads portfolios. Defaults to the hosted headless-chicken. |
+| `NEXT_PUBLIC_SITE_URL` | No | Your site's address, for link previews. Set it before you build. |
 
-Without a key, "See a sample" on the home page still shows the whole flow.
+## How it works
 
-## Author
+1. **Read.** [headless-chicken](https://github.com/ikwerre-dev/headless-chicken) opens the portfolio, runs its JavaScript and pulls out the text, projects, skills and links.
+2. **Write.** The model you picked on [Cencori](https://cencori.com) turns that into a CV, and reviews the site if you asked for it.
+3. **Check.** Contact details that don't appear on the site are removed, so the AI can't make up an email address.
+4. **Lay out.** The CV goes into a [Handlebars](https://handlebarsjs.com) template, ready to print.
 
-👤 **Robinson Honour (ikwerre-dev)**
+The site itself is [Next.js](https://nextjs.org), Tailwind CSS and Framer Motion.
 
-* Website: https://robinsonhonour.me
-* Twitter: [@honour\_can\_code](https://twitter.com/honour\_can\_code)
-* Github: [@ikwerre-dev](https://github.com/ikwerre-dev)
+### Why headless-chicken?
 
-## Show your support
+It's a small headless browser written in Rust, and it replaced Puppeteer here. There's no Chromium to download, so the app installs and deploys as plain Node.js.
 
-Give a ⭐️ if this project helped you!
+The hosted copy is shared and has its own limits. If you expect real traffic, [run your own](https://github.com/ikwerre-dev/headless-chicken#quick-start) and point `HEADLESS_CHICKEN_URL` at it.
 
-***
-_This README was generated with ❤️ by [readme-md-generator](https://github.com/kefranabg/readme-md-generator)_
+## Deploy it
+
+It runs anywhere Node.js does. The live site is on [Pxxl](https://pxxl.app):
+
+1. Create a project from your copy of this repository.
+2. Add the variables above.
+3. Deploy. The build command is `npm run build` and the start command is `npm run start`.
+
+### Rate limits
+
+These keep one person from using up your AI credit:
+
+| | Each visitor | Everyone together |
+|---|---|---|
+| Reading a site | 10 per 10 minutes | 25 a minute |
+| Writing a CV | 5 per 10 minutes, 20 a day | 20 a minute, 500 a day |
+
+Change them in [`src/utils/rateLimit.ts`](src/utils/rateLimit.ts). They're counted in memory, so they reset on restart, and each running copy of the app counts separately. Visitors are told apart by the address your proxy passes on, so keep the app behind one you trust, such as Cloudflare.
+
+## Add your own style
+
+1. Add a template to `src/templates`, such as `minimal.hbs`.
+2. Describe it in `src/data/resumeTemplates.json` under the matching name, `Minimal`.
+3. Add that name to `STYLES` in `src/app/page.tsx`.
+
+## Made by
+
+**Robinson Honour** · [Website](https://robinsonhonour.me) · [Twitter](https://twitter.com/honour_can_code) · [GitHub](https://github.com/ikwerre-dev)
+
+If it saved you an afternoon, give it a ⭐️.

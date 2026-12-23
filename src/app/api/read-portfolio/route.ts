@@ -1,0 +1,26 @@
+import { NextResponse } from 'next/server';
+import { ReadError, scrapePortfolio } from '@/services/scraper';
+
+export const maxDuration = 60;
+
+export async function POST(request: Request) {
+  const { url } = await request.json();
+  if (!URL.canParse(url) || !/^https?:$/.test(new URL(url).protocol)) {
+    return NextResponse.json({ error: "That doesn't look like a web address." }, { status: 400 });
+  }
+
+  try {
+    return NextResponse.json({ scrapedData: await scrapePortfolio(url) });
+  } catch (error) {
+    console.error('read-portfolio', error);
+    return NextResponse.json(
+      {
+        error:
+          error instanceof ReadError
+            ? error.message
+            : "We couldn't open that site. Check the link, or try again in a minute.",
+      },
+      { status: 502 },
+    );
+  }
+}

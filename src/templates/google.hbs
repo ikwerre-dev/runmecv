@@ -254,7 +254,7 @@
     <h2 class="section-title">{{sections.experience.title}}</h2>
     {{#each sections.experience.fields}}
     <div class="experience-item">
-      <h3>{{position}} at {{company}}</h3>
+      <h3>{{position}}{{#if company}} at {{company}}{{/if}}</h3>
       {{#if duration}}<p class="duration">{{duration}}</p>{{/if}}
       {{#if achievements}}<p>{{achievements}}</p>{{/if}}
     </div>
@@ -301,7 +301,7 @@
     {{#each sections.certifications.fields}}
     <div class="certification-item">
       <h3>{{name}}</h3>
-      <p>{{issuer}} - {{date}}</p>
+      <p>{{issuer}}{{#if date}} - {{date}}{{/if}}</p>
     </div>
     {{/each}}
   </div>
@@ -312,7 +312,7 @@
     <h2 class="section-title">{{sections.languages.title}}</h2>
     <ul>
       {{#each sections.languages.fields}}
-      <li>{{language}} - {{proficiency}}</li>
+      <li>{{language}}{{#if proficiency}} - {{proficiency}}{{/if}}</li>
       {{/each}}
     </ul>
   </div>
@@ -324,7 +324,7 @@
     {{#each sections.awards.fields}}
     <div class="award-item">
       <h3>{{title}}</h3>
-      <p>{{issuer}} - {{date}}</p>
+      <p>{{issuer}}{{#if date}} - {{date}}{{/if}}</p>
       {{#if description}}<p>{{description}}</p>{{/if}}
     </div>
     {{/each}}
@@ -337,7 +337,7 @@
     {{#each sections.education.fields}}
     <div class="education-item">
       <h3>{{degree}}</h3>
-      <p>{{institution}} - {{duration}}</p>
+      <p>{{institution}}{{#if duration}} - {{duration}}{{/if}}</p>
       {{#if gpa}}<p>GPA: {{gpa}}</p>{{/if}}
     </div>
     {{/each}}

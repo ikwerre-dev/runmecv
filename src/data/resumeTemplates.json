@@ -3,44 +3,87 @@
     "sections": {
       "intro": {
         "title": "Professional Summary",
-        "fields": ["name", "email", "phone", "location", "portfolio_url", "summary"]
+        "fields": [
+          "name",
+          "email",
+          "phone",
+          "location",
+          "portfolio_url",
+          "summary"
+        ]
       },
       "links": {
         "title": "Online Presence",
-        "fields": ["github", "linkedin", "portfolio_url"]
+        "fields": [
+          "github",
+          "linkedin",
+          "portfolio_url"
+        ]
       },
       "experience": {
         "title": "Work Experience",
         "multiple": true,
-        "fields": ["company", "position", "duration", "location", "achievements"]
+        "fields": [
+          "company",
+          "position",
+          "duration",
+          "location",
+          "achievements"
+        ]
       },
       "skills": {
         "title": "Technical Skills",
-        "grouping": ["Programming", "Tools", "Soft Skills"]
+        "grouping": [
+          "Programming",
+          "Tools",
+          "Soft Skills"
+        ]
       },
       "projects": {
         "title": "Featured Projects",
         "multiple": true,
-        "fields": ["name", "technologies", "description", "link"]
+        "fields": [
+          "name",
+          "technologies",
+          "description",
+          "link"
+        ]
       },
       "certifications": {
         "title": "Certifications",
         "multiple": true,
-        "fields": ["name", "issuer", "date"]
+        "fields": [
+          "name",
+          "issuer",
+          "date"
+        ]
       },
       "languages": {
         "title": "Languages",
-        "fields": ["language", "proficiency"]
+        "fields": [
+          "language",
+          "proficiency"
+        ]
       },
       "awards": {
         "title": "Awards & Recognition",
         "multiple": true,
-        "fields": ["title", "issuer", "date", "description"]
+        "fields": [
+          "title",
+          "issuer",
+          "date",
+          "description"
+        ]
       },
       "education": {
         "title": "Education",
         "multiple": true,
-        "fields": ["degree", "institution", "duration", "gpa"]
+        "fields": [
+          "degree",
+          "institution",
+          "duration",
+          "gpa"
+        ]
       }
     },
     "style": {
@@ -53,45 +96,87 @@
     "sections": {
       "intro": {
         "title": "About Me",
-        "fields": ["name", "role", "email", "location", "portfolio_url", "summary"]
+        "fields": [
+          "name",
+          "role",
+          "email",
+          "location",
+          "portfolio_url",
+          "summary"
+        ]
       },
       "links": {
         "title": "Connect With Me",
-        "fields": ["github", "linkedin", "portfolio_url"]
+        "fields": [
+          "github",
+          "linkedin",
+          "portfolio_url"
+        ]
       },
       "expertise": {
         "title": "Core Expertise",
         "style": "grid",
-        "fields": ["skills", "tools", "methodologies"]
+        "fields": [
+          "skills",
+          "tools",
+          "methodologies"
+        ]
       },
       "experience": {
         "title": "Professional Journey",
         "multiple": true,
-        "fields": ["role", "company", "period", "impact", "innovations"]
+        "fields": [
+          "role",
+          "company",
+          "period",
+          "impact",
+          "innovations"
+        ]
       },
       "projects": {
         "title": "Signature Projects",
         "multiple": true,
-        "fields": ["title", "stack", "outcome", "link"]
+        "fields": [
+          "title",
+          "stack",
+          "outcome",
+          "link"
+        ]
       },
       "certifications": {
         "title": "Certifications",
         "multiple": true,
-        "fields": ["name", "issuer", "date"]
+        "fields": [
+          "name",
+          "issuer",
+          "date"
+        ]
       },
       "languages": {
         "title": "Languages",
-        "fields": ["language", "proficiency"]
+        "fields": [
+          "language",
+          "proficiency"
+        ]
       },
       "awards": {
         "title": "Awards",
         "multiple": true,
-        "fields": ["title", "issuer", "date", "description"]
+        "fields": [
+          "title",
+          "issuer",
+          "date",
+          "description"
+        ]
       },
       "education": {
         "title": "Education & Certifications",
         "multiple": true,
-        "fields": ["qualification", "institution", "year"]
+        "fields": [
+          "qualification",
+          "institution",
+          "year"
+        ]
       }
     },
     "style": {
@@ -104,11 +189,20 @@
     "sections": {
       "intro": {
         "title": "Professional Summary",
-        "fields": ["name", "contact", "headline", "summary"]
+        "fields": [
+          "name",
+          "contact",
+          "headline",
+          "summary"
+        ]
       },
       "links": {
         "title": "Online Profiles",
-        "fields": ["github", "linkedin", "portfolio_url"]
+        "fields": [
+          "github",
+          "linkedin",
+          "portfolio_url"
+        ]
       },
       "skills": {
         "title": "Core Competencies",
@@ -118,26 +212,59 @@
       "experience": {
         "title": "Professional Experience",
         "multiple": true,
-        "fields": ["title", "company", "dates", "responsibilities", "metrics"]
+        "fields": [
+          "title",
+          "company",
+          "dates",
+          "responsibilities",
+          "metrics"
+        ]
+      },
+      "projects": {
+        "title": "Projects",
+        "multiple": true,
+        "fields": [
+          "name",
+          "technologies",
+          "description",
+          "link"
+        ]
       },
       "certifications": {
         "title": "Certifications",
         "multiple": true,
-        "fields": ["name", "issuer", "date"]
+        "fields": [
+          "name",
+          "issuer",
+          "date"
+        ]
       },
       "languages": {
         "title": "Languages",
-        "fields": ["language", "proficiency"]
+        "fields": [
+          "language",
+          "proficiency"
+        ]
       },
       "awards": {
         "title": "Awards",
         "multiple": true,
-        "fields": ["title", "issuer", "date", "description"]
+        "fields": [
+          "title",
+          "issuer",
+          "date",
+          "description"
+        ]
       },
       "education": {
         "title": "Education",
         "multiple": true,
-        "fields": ["degree", "major", "school", "graduation"]
+        "fields": [
+          "degree",
+          "major",
+          "school",
+          "graduation"
+        ]
       }
     },
     "style": {
@@ -150,50 +277,123 @@
     "sections": {
       "intro": {
         "title": "Contact Information",
-        "fields": ["name", "title", "department", "institution", "contact", "portfolio_url", "summary"]
+        "fields": [
+          "name",
+          "title",
+          "department",
+          "institution",
+          "contact",
+          "portfolio_url",
+          "summary"
+        ]
       },
       "links": {
         "title": "Academic Profiles",
-        "fields": ["github", "linkedin", "researchgate", "portfolio_url"]
+        "fields": [
+          "github",
+          "linkedin",
+          "researchgate",
+          "portfolio_url"
+        ]
       },
       "research": {
         "title": "Research Interests",
         "style": "detailed",
-        "fields": ["areas", "methodologies", "current_focus"]
+        "fields": [
+          "areas",
+          "methodologies",
+          "current_focus"
+        ]
       },
       "publications": {
         "title": "Publications",
         "multiple": true,
-        "fields": ["citation", "doi", "impact_factor"]
+        "fields": [
+          "citation",
+          "doi",
+          "impact_factor"
+        ]
       },
       "grants": {
         "title": "Research Grants",
         "multiple": true,
-        "fields": ["title", "amount", "period", "funding_body"]
+        "fields": [
+          "title",
+          "amount",
+          "period",
+          "funding_body"
+        ]
       },
       "certifications": {
         "title": "Certifications",
         "multiple": true,
-        "fields": ["name", "issuer", "date"]
+        "fields": [
+          "name",
+          "issuer",
+          "date"
+        ]
       },
       "languages": {
         "title": "Languages",
-        "fields": ["language", "proficiency"]
+        "fields": [
+          "language",
+          "proficiency"
+        ]
       },
       "awards": {
         "title": "Awards & Honors",
         "multiple": true,
-        "fields": ["title", "issuer", "date", "description"]
+        "fields": [
+          "title",
+          "issuer",
+          "date",
+          "description"
+        ]
       },
       "teaching": {
         "title": "Teaching Experience",
         "multiple": true,
-        "fields": ["course", "level", "institution", "period"]
+        "fields": [
+          "course",
+          "level",
+          "institution",
+          "period"
+        ]
+      },
+      "experience": {
+        "title": "Professional Experience",
+        "multiple": true,
+        "fields": [
+          "title",
+          "company",
+          "dates",
+          "responsibilities"
+        ]
+      },
+      "projects": {
+        "title": "Projects",
+        "multiple": true,
+        "fields": [
+          "name",
+          "technologies",
+          "description",
+          "link"
+        ]
+      },
+      "skills": {
+        "title": "Skills",
+        "style": "list",
+        "keywords": true
       },
       "education": {
         "title": "Education",
         "multiple": true,
-        "fields": ["degree", "institution", "thesis", "advisors"]
+        "fields": [
+          "degree",
+          "institution",
+          "thesis",
+          "advisors"
+        ]
       }
     },
     "style": {
@@ -206,45 +406,101 @@
     "sections": {
       "intro": {
         "title": "Executive Profile",
-        "fields": ["name", "title", "contact", "executive_summary", "portfolio_url", "summary"]
+        "fields": [
+          "name",
+          "title",
+          "contact",
+          "executive_summary",
+          "portfolio_url",
+          "summary"
+        ]
       },
       "links": {
         "title": "Professional Profiles",
-        "fields": ["linkedin", "portfolio_url"]
+        "fields": [
+          "linkedin",
+          "portfolio_url"
+        ]
       },
       "highlights": {
         "title": "Career Highlights",
         "style": "bullets",
-        "fields": ["achievements", "impact", "scale"]
+        "fields": [
+          "achievements",
+          "impact",
+          "scale"
+        ]
       },
       "experience": {
         "title": "Leadership Experience",
         "multiple": true,
-        "fields": ["position", "organization", "period", "p&l", "team_size", "achievements"]
+        "fields": [
+          "position",
+          "organization",
+          "period",
+          "p&l",
+          "team_size",
+          "achievements"
+        ]
+      },
+      "projects": {
+        "title": "Projects",
+        "multiple": true,
+        "fields": [
+          "name",
+          "technologies",
+          "description",
+          "link"
+        ]
+      },
+      "skills": {
+        "title": "Skills",
+        "style": "list",
+        "keywords": true
       },
       "certifications": {
         "title": "Certifications",
         "multiple": true,
-        "fields": ["name", "issuer", "date"]
+        "fields": [
+          "name",
+          "issuer",
+          "date"
+        ]
       },
       "languages": {
         "title": "Languages",
-        "fields": ["language", "proficiency"]
+        "fields": [
+          "language",
+          "proficiency"
+        ]
       },
       "awards": {
         "title": "Awards & Recognition",
         "multiple": true,
-        "fields": ["title", "issuer", "date", "description"]
+        "fields": [
+          "title",
+          "issuer",
+          "date",
+          "description"
+        ]
       },
       "board": {
         "title": "Board Positions",
         "multiple": true,
-        "fields": ["organization", "role", "period"]
+        "fields": [
+          "organization",
+          "role",
+          "period"
+        ]
       },
       "education": {
         "title": "Education & Credentials",
         "multiple": true,
-        "fields": ["degree", "institution", "honors"]
+        "fields": [
+          "degree",
+          "institution",
+          "honors"
+        ]
       }
     },
     "style": {

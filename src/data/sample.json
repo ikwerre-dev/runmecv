@@ -1,0 +1,45 @@
+{
+  "scrapedData": {
+    "title": "Ada Example",
+    "description": "Frontend engineer who builds calm, fast interfaces.",
+    "headings": ["Ada Example", "Frontend engineer", "Selected work", "Pocket Ledger", "Tideline", "Open Recipes", "Experience", "Writing", "Say hello"],
+    "links": [
+      { "text": "GitHub", "href": "https://github.com/example" },
+      { "text": "LinkedIn", "href": "https://linkedin.com/in/example" },
+      { "text": "Read the case study", "href": "https://ada.example/ledger" },
+      { "text": "ada@ada.example", "href": "mailto:ada@ada.example" }
+    ],
+    "mainContent": [
+      "I build calm, fast interfaces for small product teams.",
+      "Rebuilt checkout and cut page weight by half.",
+      "Led the move from a legacy stack to React."
+    ],
+    "technologies": ["TypeScript", "React", "Next.js", "Node.js", "CSS", "Figma"],
+    "projects": [
+      { "title": "Pocket Ledger", "description": "A budgeting app that works offline.", "link": "https://ada.example/ledger" },
+      { "title": "Tideline", "description": "Tide times for surfers, on one screen.", "link": "https://ada.example/tideline" },
+      { "title": "Open Recipes", "description": "A recipe format anyone can publish.", "link": "https://ada.example/recipes" }
+    ]
+  },
+  "resumeContent": {
+    "sections": {
+      "intro": { "title": "Professional Summary", "fields": [{ "name": "Ada Example", "email": "ada@ada.example", "location": "Port Harcourt", "portfolio_url": "ada.example", "summary": "Frontend engineer who builds calm, fast interfaces for small product teams. Comfortable from first sketch to release, with a habit of making pages lighter." }] },
+      "links": { "title": "Online Presence", "fields": [{ "github": "github.com/example", "linkedin": "linkedin.com/in/example", "portfolio_url": "ada.example" }] },
+      "experience": { "title": "Work Experience", "fields": [
+        { "company": "Example Studio", "position": "Senior Frontend Engineer", "duration": "2023 to now", "achievements": "Rebuilt checkout and cut page weight by half. Set up the shared component library." },
+        { "company": "Sample & Sons", "position": "Frontend Engineer", "duration": "2020 to 2023", "achievements": "Led the move from a legacy stack to React." }
+      ] },
+      "skills": { "title": "Technical Skills", "grouping": [{ "Programming": ["TypeScript", "React", "Next.js", "Node.js", "CSS"], "Tools": ["Figma", "Git", "Playwright"], "Soft Skills": ["Mentoring", "Clear writing"] }] },
+      "projects": { "title": "Featured Projects", "fields": [
+        { "name": "Pocket Ledger", "description": "A budgeting app that works offline.", "technologies": "React, IndexedDB" },
+        { "name": "Tideline", "description": "Tide times for surfers, on one screen.", "technologies": "Next.js" },
+        { "name": "Open Recipes", "description": "A recipe format anyone can publish.", "technologies": "TypeScript, Node.js" }
+      ] },
+      "certifications": { "title": "Certifications", "fields": [] },
+      "languages": { "title": "Languages", "fields": [{ "language": "English", "proficiency": "Fluent" }] },
+      "awards": { "title": "Awards & Recognition", "fields": [] },
+      "education": { "title": "Education", "fields": [{ "degree": "BSc Computer Science", "institution": "Example University", "duration": "2016 to 2020" }] }
+    }
+  },
+  "portfolioAnalysis": null
+}

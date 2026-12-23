@@ -24,8 +24,17 @@ npm install
 ## Usage
 
 ```sh
-npm run start
+cp .env.example .env   # then fill in the keys
+npm run dev
 ```
+
+You need one key:
+
+- `CENCORI_API_KEY` from [Cencori](https://cencori.com), which writes the CV. `CENCORI_MODEL` picks the model.
+
+Sites are read by [headless-chicken](https://github.com/ikwerre-dev/headless-chicken). It uses the hosted one unless you set `HEADLESS_CHICKEN_URL` to your own.
+
+Without a key, "See a sample" on the home page still shows the whole flow.
 
 ## Author
 

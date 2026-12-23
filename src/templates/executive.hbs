@@ -183,7 +183,7 @@
     <div class="highlights">
       <ul>
         {{#each sections.highlights.fields}}
-        {{#if achievements}}<li>{{achievements}} - {{impact}} (Scale: {{scale}})</li>{{/if}}
+        {{#if achievements}}<li>{{achievements}}{{#if impact}}{{#if impact}} - {{impact}}{{/if}}{{/if}}{{#if scale}} (Scale: {{scale}}){{/if}}</li>{{/if}}
         {{/each}}
       </ul>
     </div>
@@ -195,9 +195,9 @@
     <h2 class="section-title">{{sections.experience.title}}</h2>
     {{#each sections.experience.fields}}
     <div class="experience-item">
-      <h3>{{position}} at {{organization}}</h3>
+      <h3>{{position}}{{#if organization}} at {{organization}}{{/if}}</h3>
       {{#if period}}<p>{{period}}</p>{{/if}}
-      {{#if p&l}}<p>P&L: {{p&l}}</p>{{/if}}
+      {{#if [p&l]}}<p>P&L: {{[p&l]}}</p>{{/if}}
       {{#if team_size}}<p>Team Size: {{team_size}}</p>{{/if}}
       {{#if achievements}}<p>{{achievements}}</p>{{/if}}
     </div>
@@ -210,10 +210,31 @@
     <h2 class="section-title">{{sections.board.title}}</h2>
     {{#each sections.board.fields}}
     <div class="board-item">
-      <h3>{{role}} at {{organization}}</h3>
+      <h3>{{role}}{{#if organization}} at {{organization}}{{/if}}</h3>
       {{#if period}}<p>{{period}}</p>{{/if}}
     </div>
     {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if sections.projects.fields}}
+  <div class="section">
+    <h2 class="section-title">{{sections.projects.title}}</h2>
+    {{#each sections.projects.fields}}
+    <div class="experience-item">
+      <h3>{{name}}</h3>
+      {{#if description}}<p>{{description}}</p>{{/if}}
+      {{#if technologies}}<p>Technologies: {{technologies}}</p>{{/if}}
+      {{#if link}}<p>{{link}}</p>{{/if}}
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if sections.skills.keywords}}
+  <div class="section">
+    <h2 class="section-title">{{sections.skills.title}}</h2>
+    <p>{{#each sections.skills.keywords}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
   </div>
   {{/if}}
 
@@ -223,7 +244,7 @@
     {{#each sections.certifications.fields}}
     <div class="certification-item">
       <h3>{{name}}</h3>
-      <p>{{issuer}} - {{date}}</p>
+      <p>{{issuer}}{{#if date}} - {{date}}{{/if}}</p>
     </div>
     {{/each}}
   </div>
@@ -234,7 +255,7 @@
     <h2 class="section-title">{{sections.languages.title}}</h2>
     <ul>
       {{#each sections.languages.fields}}
-      <li>{{language}} - {{proficiency}}</li>
+      <li>{{language}}{{#if proficiency}} - {{proficiency}}{{/if}}</li>
       {{/each}}
     </ul>
   </div>
@@ -246,7 +267,7 @@
     {{#each sections.awards.fields}}
     <div class="award-item">
       <h3>{{title}}</h3>
-      <p>{{issuer}} - {{date}}</p>
+      <p>{{issuer}}{{#if date}} - {{date}}{{/if}}</p>
       {{#if description}}<p>{{description}}</p>{{/if}}
     </div>
     {{/each}}

@@ -12,7 +12,7 @@ export default function TestForm() {
     scraping: { completed: false, error: null as string | null },
     resumeGeneration: { completed: false, error: null as string | null },
     portfolioAnalysis: { completed: false, error: null as string | null },
-    pdfGeneration: { completed: false, error: null as string | null }
+    rendering: { completed: false, error: null as string | null }
   });
 
   console.log(stages)
@@ -23,7 +23,7 @@ export default function TestForm() {
       scraping: { completed: false, error: null },
       resumeGeneration: { completed: false, error: null },
       portfolioAnalysis: { completed: false, error: null },
-      pdfGeneration: { completed: false, error: null }
+      rendering: { completed: false, error: null }
     });
 
     try {
@@ -42,7 +42,7 @@ export default function TestForm() {
       setStages({
         scraping: { completed: false, error: 'Failed to connect to server' },
         resumeGeneration: { completed: false, error: 'Failed to connect to server' },
-        pdfGeneration: { completed: false, error: 'Failed to connect to server' },
+        rendering: { completed: false, error: 'Failed to connect to server' },
         portfolioAnalysis: { completed: false, error: 'Failed to connect to server' }
       });
     } finally {
@@ -77,8 +77,8 @@ export default function TestForm() {
         <div className={`p-3 rounded ${stages.portfolioAnalysis.completed ? 'bg-green-50' : 'bg-red-50'}`}>
           Portfolio Analysis: {stages.portfolioAnalysis.completed ? '✅ Completed' : `❌ ${stages.portfolioAnalysis.error || 'In progress'}`}
         </div>
-        <div className={`p-3 rounded ${stages.pdfGeneration.completed ? 'bg-green-50' : 'bg-red-50'}`}>
-          PDF Generation: {stages.pdfGeneration.completed ? '✅ Completed' : `❌ ${stages.pdfGeneration.error || 'In progress'}`}
+        <div className={`p-3 rounded ${stages.rendering.completed ? 'bg-green-50' : 'bg-red-50'}`}>
+          Rendering: {stages.rendering.completed ? '✅ Completed' : `❌ ${stages.rendering.error || 'In progress'}`}
         </div>
       </div>
 
@@ -144,11 +144,12 @@ export default function TestForm() {
             </div>
 
 
-            {result.pdf && (
+            {result.html && (
               <div>
-                <h3 className="font-medium">Generated PDF:</h3>
+                <h3 className="font-medium">Rendered CV:</h3>
                 <iframe
-                  src={`data:application/pdf;base64,${result.pdf}`}
+                  srcDoc={result.html}
+                  sandbox=""
                   width="100%"
                   height="600px"
                   className="border rounded"

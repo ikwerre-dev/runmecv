@@ -1,99 +1,90 @@
-import puppeteer from 'puppeteer';
+// Reads sites with headless-chicken (https://github.com/ikwerre-dev/headless-chicken).
+const CHICKEN_URL = (process.env.HEADLESS_CHICKEN_URL || 'https://headless-chicken.pxxl.pro').replace(/\/$/, '');
 
-export async function scrapePortfolio(url: string) {
-  const browserlessApiKey = Math.random() < 0.5
-    ? process.env.BROWSERLESS_API_KEY_1
-    : process.env.BROWSERLESS_API_KEY_2;
+/** A problem with a message that can be shown to the visitor. */
+export class ReadError extends Error {}
 
-  console.log(`Using Browserless API Key: ${browserlessApiKey === process.env.BROWSERLESS_API_KEY_1 ? '1' : '2'}`);
-
-  if (!browserlessApiKey) {
-    throw new Error('Browserless API key is missing in environment variables');
-  }
-
-  // Connect to Browserless.io
-  const browser = await puppeteer.connect({
-    browserWSEndpoint: `wss://chrome.browserless.io?token=${browserlessApiKey}`,
-  });
-  const page = await browser.newPage();
-
-  try {
-    // Enable performance metrics
-    await page.setCacheEnabled(false);
-    const client = await page.target().createCDPSession();
-    await client.send('Performance.enable');
-
-    // Record timestamps
-    const startTime = Date.now();
-    await page.goto(url, { waitUntil: 'networkidle0', timeout: 30000 });
-    const loadTime = Date.now() - startTime;
-
-    // Collect performance metrics
-    const performanceMetrics = await client.send('Performance.getMetrics');
-    const metrics = await page.metrics();
-    
-    // Get page size and resources
-    const pageSize = await page.evaluate(() => {
-      return {
-        documentHeight: document.documentElement.scrollHeight,
-        documentWidth: document.documentElement.scrollWidth,
-        totalElements: document.getElementsByTagName('*').length,
-        images: document.getElementsByTagName('img').length,
-        links: document.getElementsByTagName('a').length,
-        scripts: document.getElementsByTagName('script').length,
-        styles: document.getElementsByTagName('style').length + document.getElementsByTagName('link').length,
-      };
-    });
-
-    const data = await page.evaluate(() => {
-      const extractText = (selector: string) => {
-        const elements = document.querySelectorAll(selector);
-        return Array.from(elements).map(el => el.textContent?.trim()).filter(Boolean);
-      };
-
-      return {
-        title: document.title,
-        description: document.querySelector('meta[name="description"]')?.getAttribute('content'),
-        headings: extractText('h1, h2, h3'),
-        links: Array.from(document.querySelectorAll('a')).map(a => ({
-          text: a.textContent?.trim(),
-          href: a.href
-        })),
-        mainContent: extractText('main p, article p, .content p'),
-        technologies: extractText('.tech, .skills, .stack'),
-        projects: Array.from(document.querySelectorAll('.project, .work, .portfolio-item')).map(proj => ({
-          title: proj.querySelector('h2, h3, h4')?.textContent?.trim(),
-          description: proj.querySelector('p')?.textContent?.trim(),
-          link: proj.querySelector('a')?.href
-        }))
-      };
-    });
-
-    // Add performance metrics to the returned data
-    const performanceData = {
-      ...data,
-      metrics: {
-        loadTimeMs: loadTime,
-        pageMetrics: {
-          ...pageSize,
-          jsHeapSize: metrics.JSHeapUsedSize 
-            ? `${Math.round(metrics.JSHeapUsedSize / 1024 / 1024 * 100) / 100} MB`
-            : 'Not available',
-          totalMemory: metrics.JSHeapTotalSize 
-            ? `${Math.round(metrics.JSHeapTotalSize / 1024 / 1024 * 100) / 100} MB`
-            : 'Not available',
-        },
-        performance: performanceMetrics.metrics.reduce((acc: any, metric: any) => {
-          acc[metric.name] = metric.value;
-          return acc;
-        }, {}),
+// Runs inside the page, so it must not use anything from this file.
+function readPage() {
+  // Animated headings often wrap each word in its own element, with no spaces between.
+  const textOf = (el: Element | null | undefined): string => {
+    const parts: string[] = [];
+    const walk = (node: Node) => {
+      if (node.nodeType === 3) {
+        const text = (node.textContent || '').trim();
+        if (text) parts.push(text);
+      } else {
+        Array.from(node.childNodes).forEach(walk);
       }
     };
+    if (el) walk(el);
+    const letters = parts.length > 3 && parts.every((part) => part.length === 1);
+    return parts.join(letters ? '' : ' ').replace(/\s+/g, ' ').replace(/ ([.,!?;:])/g, '$1').trim();
+  };
+  const all = (selector: string) => Array.from(document.querySelectorAll(selector));
+  const texts = (selector: string) => Array.from(new Set(all(selector).map(textOf).filter(Boolean)));
 
-    await browser.close();
-    return performanceData;
-  } catch (error) {
-    await browser.close();
-    throw error;
-  }
+  const known = new Set(
+    ('html css javascript typescript react reactjs vue vuejs angular svelte next.js nextjs nuxt node.js nodejs express expressjs ' +
+      'python django flask php laravel ruby rails java kotlin swift go golang rust c c++ c# .net flutter dart jquery git github docker ' +
+      'kubernetes aws gcp azure figma photoshop illustrator tailwindcss tailwind bootstrap sass scss mongodb mysql postgresql postgres ' +
+      'redis firebase supabase graphql wordpress linux arduino unity blender').split(' '),
+  );
+  const skills = texts('h2, h3, h4, h5, li, span, p').filter((text) => known.has(text.toLowerCase()));
+
+  const cards = all('.project, .work, .portfolio-item, a[href*="/project"], a[href*="/work"]')
+    .map((card) => ({
+      title: textOf(card.querySelector('h2, h3, h4')),
+      description: textOf(card.querySelector('p')),
+      link: ((card.matches('a') ? card : card.querySelector('a')) as HTMLAnchorElement | null)?.href,
+    }))
+    .filter((card, i, list) => card.title && list.findIndex((other) => other.title === card.title) === i);
+
+  return {
+    title: document.title,
+    description: document.querySelector('meta[name="description"]')?.getAttribute('content'),
+    headings: texts('h1, h2, h3'),
+    links: all('a').map((a) => ({
+      text: textOf(a.querySelector('h2, h3, h4') || a),
+      href: (a as HTMLAnchorElement).href,
+    })),
+    mainContent: texts('main p, article p, .content p'),
+    technologies: Array.from(new Set(texts('.tech, .skills, .stack').concat(skills))),
+    projects: cards,
+    counts: {
+      images: all('img').length,
+      scripts: all('script').length,
+      links: all('a').length,
+    },
+  };
+}
+
+export async function scrapePortfolio(url: string) {
+  const response = await fetch(`${CHICKEN_URL}/v1/run`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      url,
+      steps: [
+        { action: 'eval', script: `(${readPage.toString()})()` },
+        { action: 'extract', text: true },
+      ],
+    }),
+    signal: AbortSignal.timeout(45_000),
+  });
+
+  if (response.status === 429) throw new ReadError('Lots of people are doing this right now. Try again in a minute.');
+  const report = await response.json();
+  if (!response.ok) throw new Error(`headless-chicken ${response.status}: ${report.error?.message}`);
+
+  const [visit, read, extract] = report.steps;
+  const failed = report.steps.find((step: any) => !step.ok);
+  if (failed) throw new Error(`headless-chicken ${failed.action}: ${failed.error?.message}`);
+  if (visit.status >= 400) throw new ReadError(`That page answered with an error (${visit.status}). Check the link.`);
+
+  const { counts, ...site } = read.value;
+  const text: string = (extract.text ?? '').slice(0, 20_000);
+  if (!text.trim()) throw new ReadError("We opened that site but found no text on it, so there's nothing to write up.");
+
+  return { ...site, text, metrics: { readMs: visit.elapsed_ms, ...counts } };
 }

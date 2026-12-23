@@ -6,6 +6,9 @@ import { logToFile } from '@/utils/logger';
 import { analyzePortfolio } from '@/services/portfolioAnalysis';
 
 export async function POST(request: Request) {
+  // For development only: it has no rate limit and returns raw errors.
+  if (process.env.NODE_ENV === 'production') return new NextResponse(null, { status: 404 });
+
   const startTime = Date.now(); // Start time
 
   try {

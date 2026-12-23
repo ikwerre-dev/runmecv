@@ -25,7 +25,7 @@ export default function Home() {
   const [link, setLink] = useState("");
   const [style, setStyle] = useState(STYLES[0]);
   const [industry, setIndustry] = useState(INDUSTRIES[0]);
-  const [review, setReview] = useState(false);
+  const [review, setReview] = useState(true);
   const [error, setError] = useState("");
   const [pieces, setPieces] = useState<Piece[]>([]);
   const [result, setResult] = useState<any>(null);

@@ -1,13 +1,17 @@
 import { NextResponse } from 'next/server';
 import { ReadError, scrapePortfolio } from '@/services/scraper';
+import { rateLimit } from '@/utils/rateLimit';
 
 export const maxDuration = 60;
 
 export async function POST(request: Request) {
-  const { url } = await request.json();
+  const { url } = await request.json().catch(() => ({}));
   if (!URL.canParse(url) || !/^https?:$/.test(new URL(url).protocol)) {
     return NextResponse.json({ error: "That doesn't look like a web address." }, { status: 400 });
   }
+
+  const refused = rateLimit(request, 'read');
+  if (refused) return refused;
 
   try {
     return NextResponse.json({ scrapedData: await scrapePortfolio(url) });

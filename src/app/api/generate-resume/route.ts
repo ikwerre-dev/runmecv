@@ -3,12 +3,26 @@ import { generateResume } from '@/services/ai';
 import { renderResume } from '@/services/render';
 import { analyzePortfolio } from '@/services/portfolioAnalysis';
 import { scrapePortfolio } from '@/services/scraper';
+import { rateLimit } from '@/utils/rateLimit';
 import templates from '@/data/resumeTemplates.json';
 
 export const maxDuration = 300;
 
+// A page we read ourselves is well under this. It stops the AI being fed whole books.
+const MAX_BODY = 200_000;
+
 // Takes `scrapedData` from /api/read-portfolio, or a `portfolioUrl` to read first.
 export async function POST(request: Request) {
+  const body = await request.text();
+  if (body.length > MAX_BODY) {
+    return NextResponse.json({ success: false, error: 'That site has too much on it for us to read.' }, { status: 413 });
+  }
+  let input;
+  try {
+    input = JSON.parse(body) ?? {};
+  } catch {
+    return NextResponse.json({ success: false, error: 'That request was not valid.' }, { status: 400 });
+  }
   const {
     portfolioUrl,
     scrapedData: alreadyScraped,
@@ -16,11 +30,14 @@ export async function POST(request: Request) {
     needsReview = false,
     targetIndustry = 'Tech',
     colorScheme = 'Professional',
-  } = await request.json();
+  } = input;
 
   if (!Object.hasOwn(templates, resumeFormat)) {
     return NextResponse.json({ success: false, error: 'Unknown CV style.' }, { status: 400 });
   }
+
+  const refused = rateLimit(request, 'write');
+  if (refused) return refused;
 
   try {
     const scrapedData = alreadyScraped ?? (await scrapePortfolio(portfolioUrl));

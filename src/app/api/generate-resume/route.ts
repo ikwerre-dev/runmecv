@@ -72,7 +72,8 @@ export async function POST(request: Request) {
           ? "This server can't write CVs yet: an API key is missing."
           : "We read your site but couldn't write the CV. Try again in a minute.",
       },
-      { status: 502 },
+      // Not 502: Cloudflare replaces that with its own page, and the message is lost.
+      { status: 500 },
     );
   }
 }

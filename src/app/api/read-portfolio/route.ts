@@ -24,7 +24,8 @@ export async function POST(request: Request) {
             ? error.message
             : "We couldn't open that site. Check the link, or try again in a minute.",
       },
-      { status: 502 },
+      // Not 502: Cloudflare replaces that with its own page, and the message is lost.
+      { status: error instanceof ReadError ? 422 : 500 },
     );
   }
 }

@@ -16,7 +16,8 @@ export async function POST(request: Request) {
   try {
     return NextResponse.json({ scrapedData: await scrapePortfolio(url) });
   } catch (error) {
-    console.error('read-portfolio', error);
+    // The site's name only, so we can find out why it failed without keeping whole links.
+    console.error('read-portfolio', new URL(url).hostname, error);
     return NextResponse.json(
       {
         error:

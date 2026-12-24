@@ -2,7 +2,7 @@ const ENDPOINT = 'https://api.cencori.com/v1/chat/completions';
 
 class RetryableError extends Error {}
 
-async function ask(prompt: string) {
+async function ask(prompt: string, temperature?: number) {
   const apiKey = process.env.CENCORI_API_KEY;
   if (!apiKey) throw new Error('CENCORI_API_KEY is missing in environment variables');
 
@@ -11,6 +11,7 @@ async function ask(prompt: string) {
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
     body: JSON.stringify({
       model: process.env.CENCORI_MODEL || 'gemini-2.5-flash',
+      temperature,
       messages: [{ role: 'user', content: prompt }],
     }),
     signal: AbortSignal.timeout(90_000),
@@ -38,11 +39,11 @@ async function ask(prompt: string) {
 export async function askForJSON(
   prompt: string,
   isUsable: (answer: any) => boolean = () => true,
-  attempts = 3,
+  { attempts = 3, temperature }: { attempts?: number; temperature?: number } = {},
 ): Promise<any> {
   for (let i = 1; ; i++) {
     try {
-      const answer = await ask(prompt);
+      const answer = await ask(prompt, temperature);
       if (!isUsable(answer)) throw new RetryableError('The model returned JSON in the wrong shape');
       return answer;
     } catch (error) {

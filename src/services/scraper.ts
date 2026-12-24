@@ -118,6 +118,29 @@ async function readMore(urls: string[]): Promise<(Page & { links: Link[] })[]> {
   }
 }
 
+/** Nothing on the page, or only the screen a site shows when its own JavaScript broke. */
+const looksBroken = (text: string) =>
+  text.length < 40 ||
+  (text.length < 400 && /couldn.t load|application error|something went wrong|error occurred|enable javascript|loading\.{3}/i.test(text));
+
+/** The page as the server sent it. Many sites already have all their words in there before any script runs. */
+async function readWithoutScripts(url: string) {
+  try {
+    const response = await fetch(`${CHICKEN_URL}/v1/open`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url, text: true, links: true, js: false }),
+      signal: AbortSignal.timeout(15_000),
+    });
+    const { status, title = '', text = '', links = [] } = await response.json();
+    if (!(status < 400) || looksBroken(text.trim())) return null;
+    const site = { title, headings: [] as string[], links: links as Link[], mainContent: [], technologies: [], projects: [] };
+    return { site, text: text as string };
+  } catch {
+    return null;
+  }
+}
+
 export async function scrapePortfolio(url: string) {
   const response = await fetch(`${CHICKEN_URL}/v1/run`, {
     method: 'POST',
@@ -137,13 +160,19 @@ export async function scrapePortfolio(url: string) {
   if (!response.ok) throw new Error(`headless-chicken ${response.status}: ${report.error?.message}`);
 
   const [visit, read, extract] = report.steps;
-  const failed = report.steps.find((step: any) => !step.ok);
-  if (failed) throw new Error(`headless-chicken ${failed.action}: ${failed.error?.message}`);
+  if (!visit.ok) throw new Error(`headless-chicken ${visit.action}: ${visit.error?.message}`);
   if (visit.status >= 400) throw new ReadError(`That page answered with an error (${visit.status}). Check the link.`);
 
-  const { counts, ...site } = read.value;
-  const text: string = (extract.text ?? '').slice(0, 20_000);
-  if (!text.trim()) throw new ReadError("We opened that site but found no text on it, so there's nothing to write up.");
+  const { counts, ...scripted } = read?.value ?? {};
+  let site = scripted;
+  let text: string = (extract?.text ?? '').trim();
+  if (!site.links || looksBroken(text)) {
+    const plain = await readWithoutScripts(url);
+    if (plain) ({ site, text } = plain);
+    else text = '';
+  }
+  text = text.slice(0, 20_000);
+  if (!text) throw new ReadError("We opened that site but found no text on it, so there's nothing to write up.");
 
   const more = pagesWorthReading(url, site.links);
   const extra = await readMore([...more.own, ...more.linked]);

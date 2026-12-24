@@ -54,6 +54,7 @@ const PUFF = '(?:blazing(?:ly)?[- ]fast|lightning[- ]fast|seamless|robust|powerf
 /** Takes out words that praise without saying anything, and mends "a" and "an" around the gap. */
 function plainWords(value: string) {
   return value
+    .replace(/\b(?:the|an) agentic cloud(?: platform)?\b/g, 'a cloud platform')
     // "fast and powerful engine" loses the "and" too. "tests and seamless setup" needs to keep it.
     .replace(new RegExp(`\\b(fast|simple|clean|tiny|small|modern|reliable|secure|flexible|easy|lightweight|accessible)(?:,| and|, and) ${PUFF}(?= [a-z])`, 'g'), '$1')
     .replace(new RegExp(`\\b(?:([Aa])n? )?(?:${PUFF}(?:,| and|, and)? )+(?=([A-Za-z]))`, 'g'), (_, article, next) =>
@@ -140,6 +141,7 @@ export function editCV(draft: any, portfolio: any): CV {
       year: date(project.year),
     }))
     .filter((project) => project.name && onSite(project.name) && !employers.has(plain(project.name)))
+    .filter((project, i, all) => all.findIndex((other) => plain(other.name) === plain(project.name) || (project.link && other.link === project.link)) === i)
     // A full work history needs the room, and matters more.
     .slice(0, experience.length >= 4 ? LIMITS.projects - 1 : LIMITS.projects);
 

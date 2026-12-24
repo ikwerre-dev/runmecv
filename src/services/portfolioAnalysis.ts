@@ -1,6 +1,8 @@
 import { askForJSON } from '@/services/cencori';
 
-export async function analyzePortfolio(scrapedData: any, options: any) {
+export async function analyzePortfolio(portfolio: any, options: any) {
+  // Other people's sites are not part of what is being reviewed.
+  const { linkedSites: _linkedSites, ...scrapedData } = portfolio;
   const review = await askForJSON(`
 Review this portfolio critically against ${options.targetIndustry} industry standards.
 Today is ${new Date().toDateString()}, so check dates against that.

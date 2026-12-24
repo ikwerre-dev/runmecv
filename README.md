@@ -54,7 +54,7 @@ Open http://localhost:3000. No key yet? **See a sample** on the home page still 
 
 ## How it works
 
-1. **Read.** [headless-chicken](https://github.com/ikwerre-dev/headless-chicken) opens the portfolio, runs its JavaScript and pulls out the text, projects, skills and links.
+1. **Read.** [headless-chicken](https://github.com/ikwerre-dev/headless-chicken) opens the portfolio, runs its JavaScript and pulls out the text, projects, skills and links. It then reads up to 3 more of its pages, such as Projects and About, and up to 6 sites it links to, so the CV can explain the work.
 2. **Write.** The model you picked on [Cencori](https://cencori.com) turns that into a CV, and reviews the site if you asked for it.
 3. **Check.** Employers, projects, tools, years, numbers and contact details that don't appear on the site are removed. Duplicates go too, and long lists are cut.
 4. **Lay out.** The strongest section goes first, for example projects when the site only lists job titles. A [Handlebars](https://handlebarsjs.com) template draws it, scaled to fit one A4 page where it can.
@@ -81,7 +81,7 @@ These keep one person from using up your AI credit:
 
 | | Each visitor | Everyone together |
 |---|---|---|
-| Reading a site | 10 per 10 minutes | 25 a minute |
+| Reading a site | 10 per 10 minutes | 14 a minute |
 | Writing a CV | 5 per 10 minutes, 20 a day | 20 a minute, 500 a day |
 
 Change them in [`src/utils/rateLimit.ts`](src/utils/rateLimit.ts). They're counted in memory, so they reset on restart, and each running copy of the app counts separately. Visitors are told apart by the address your proxy passes on, so keep the app behind one you trust, such as Cloudflare.

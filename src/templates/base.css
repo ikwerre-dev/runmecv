@@ -14,6 +14,7 @@ ul { list-style: none; }
 /* Tight lettering shrinks the space so much that PDF readers join the names together. */
 h1 { line-height: 1; word-spacing: .14em; }
 h3 { font-size: 1em; line-height: 1.35; }
+.link { font-size: .92em; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .when { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .contact li { display: inline-block; }
 .contact li, .org, h3 { overflow-wrap: anywhere; }

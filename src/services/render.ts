@@ -34,6 +34,7 @@ const engine = Handlebars.create();
 engine.registerHelper({
   is: (a, b) => a === b,
   safe,
+  bare: (link: unknown) => bare(safe(link)),
   join: (items: string[], between: string) => (Array.isArray(items) ? items.join(between) : ''),
   dates: (start?: string, end?: string) => (start && end && start !== end ? `${start} – ${end}` : start || end || ''),
 });
@@ -53,10 +54,11 @@ export function renderResume(cv: CV, style: StyleId): string {
     full: cv.experience.filter((job) => job.points.length).length > 3,
     names: cv.name.split(' '),
     contact: [
+      { label: bare(cv.website), href: safe(cv.website), lead: 'Portfolio' },
       { label: cv.email, href: cv.email && `mailto:${cv.email}` },
       { label: cv.phone, href: cv.phone && `tel:${cv.phone.replace(/[^\d+]/g, '')}` },
       { label: cv.location },
-      ...[cv.website, cv.github, cv.linkedin].map((link) => ({ label: bare(link), href: safe(link) })),
+      ...[cv.github, cv.linkedin].map((link) => ({ label: bare(link), href: safe(link) })),
     ].filter((item) => item.label),
     main: main.map(section),
     side: side.map(section),

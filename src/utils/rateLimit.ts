@@ -8,8 +8,8 @@ type Limit = { max: number; per: number };
 // `each` is per visitor. `all` is everyone together: it caps the AI bill, and still
 // holds if someone finds a way to look like many visitors.
 const LIMITS = {
-  // headless-chicken allows 30 a minute from this server, so stay under that.
-  read: { each: [{ max: 10, per: 10 * MINUTE }], all: [{ max: 25, per: MINUTE }] },
+  // headless-chicken allows 30 requests a minute from this server, and one portfolio takes 2.
+  read: { each: [{ max: 10, per: 10 * MINUTE }], all: [{ max: 14, per: MINUTE }] },
   write: {
     each: [{ max: 5, per: 10 * MINUTE }, { max: 20, per: DAY }],
     all: [{ max: 20, per: MINUTE }, { max: 500, per: DAY }],

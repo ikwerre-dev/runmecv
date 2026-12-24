@@ -30,7 +30,7 @@ export const LIMITS = { jobs: 5, points: 3, projects: 4, tools: 4, skillGroups: 
 const BLANK = ['', '...', 'n/a', 'na', 'none', 'null', 'undefined', 'unknown', 'not specified'];
 const text = (value: unknown) => {
   const clean = typeof value === 'string' || typeof value === 'number' ? String(value).replace(/\s+/g, ' ').trim() : '';
-  return BLANK.includes(clean.toLowerCase()) ? '' : clean;
+  return BLANK.includes(clean.toLowerCase()) || /^<.*>$/.test(clean) ? '' : clean;
 };
 const list = (value: unknown): any[] => (Array.isArray(value) ? value.filter((item) => item != null) : []);
 const texts = (value: unknown) => list(value).map(text).filter(Boolean);
@@ -49,21 +49,52 @@ const newestFirst = (a: { start: string; end: string }, b: { start: string; end:
   return endA === endB ? when(b.start) - when(a.start) : endB > endA ? 1 : -1;
 };
 
+// Only lowercase matches, so a product that is really called "Seamless" keeps its name.
+const PUFF = '(?:blazing(?:ly)?[- ]fast|lightning[- ]fast|seamless|robust|powerful|cutting-edge|innovative|scalable|agentic|high-performance|state-of-the-art|world-class|extreme)';
+/** Takes out words that praise without saying anything, and mends "a" and "an" around the gap. */
+function plainWords(value: string) {
+  return value
+    // "fast and powerful engine" loses the "and" too. "tests and seamless setup" needs to keep it.
+    .replace(new RegExp(`\\b(fast|simple|clean|tiny|small|modern|reliable|secure|flexible|easy|lightweight|accessible)(?:,| and|, and) ${PUFF}(?= [a-z])`, 'g'), '$1')
+    .replace(new RegExp(`\\b(?:([Aa])n? )?(?:${PUFF}(?:,| and|, and)? )+(?=([A-Za-z]))`, 'g'), (_, article, next) =>
+      article ? `${article}${/[aeiou]/i.test(next) ? 'n' : ''} ` : '',
+    );
+}
+
+/** Cuts a closing "to improve engagement" when the site never says anything improved. */
+function provenOnly(value: string, source: string) {
+  const claim = value.match(/(?:,? (?:to|thereby|while) (?:help )?|, )(improv|enhanc|boost|increas|streamlin|optimi[sz]|maximi[sz]|accelerat|driv)(?:e|ing) [^.]*(?=\.?$)/i);
+  if (!claim || new RegExp(`\\b${claim[1]}`, 'i').test(source)) return value;
+  const kept = value.slice(0, claim.index);
+  // A point that is nothing but the claim is still better than half a sentence.
+  return kept.split(' ').length < 4 ? value : `${kept}${value.endsWith('.') ? '.' : ''}`;
+}
+
 /**
  * Turns the AI's draft into the CV. The prompt asks for all of this too, but a wrong
  * fact on a CV is costly, so the claims are checked against the site itself.
  */
 export function editCV(draft: any, portfolio: any): CV {
-  const source = JSON.stringify(portfolio);
+  // Sites the portfolio links to describe products. They prove nothing about the person.
+  const { linkedSites: _linkedSites, ...own } = portfolio;
+  const source = JSON.stringify(own);
   const evidence = squash(source);
   const numbers = new Set(source.match(/\d+/g) ?? []);
   const onSite = (value: string) => evidence.includes(squash(value));
+  // Tool names are short words, so "Base" must not count because the site says "database".
+  // "React" still matches "ReactJS", and "Next.js" matches "NextJS".
+  const names = (value: string) => {
+    const word = value.toLowerCase().replace(/[\s.]*js$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return word !== '' && new RegExp(`(?<![a-z0-9])${word}([\\s.]*js)?(?![a-z0-9+#])`, 'i').test(source);
+  };
   // "Cut costs by 40%" only stays if the site says 40 somewhere.
   const numbersHold = (value: string) => (value.match(/\d+/g) ?? []).every((number) => numbers.has(number));
 
   // Years are checked against the words on the page only. Links are full of unrelated numbers, and a
   // footer's "2021-Present ©" has been mistaken for a job.
-  const words = String(portfolio.text ?? source).replace(/(\d{4}\s*[-–]\s*)?(\d{4}|present)?\s*(©|\(c\)|copyright)\s*(\d{4}(\s*[-–]\s*(\d{4}|present))?)?/gi, ' ');
+  const words = [portfolio.text ?? source, ...list(portfolio.pages).map((page) => page.text)]
+    .join(' ')
+   .replace(/(\d{4}\s*[-–]\s*)?(\d{4}|present)?\s*(©|\(c\)|copyright)\s*(\d{4}(\s*[-–]\s*(\d{4}|present))?)?/gi, ' ');
   const years = new Set(words.match(/\d{4}/g) ?? []);
   const date = (value: unknown) => ((text(value).match(/\d{4}/g) ?? []).every((year) => years.has(year)) ? text(value) : '');
   /** A start and end, unless the start was made up: "Present" on its own says nothing. */
@@ -71,6 +102,8 @@ export function editCV(draft: any, portfolio: any): CV {
     const [start, end] = [date(item.start), date(item.end)];
     return { start, end: start || /\d/.test(end) ? end : '' };
   };
+
+  const prose = (value: unknown) => provenOnly(plainWords(text(value)), source);
 
   const hrefs: string[] = list(portfolio.links).map((link) => String(link.href ?? ''));
   const profile = (site: string) =>
@@ -86,7 +119,7 @@ export function editCV(draft: any, portfolio: any): CV {
       company: text(job.company),
       location: text(job.location),
       ...span(job),
-      points: texts(job.points).filter(numbersHold).slice(0, LIMITS.points),
+      points: texts(job.points).filter(numbersHold).map(prose).slice(0, LIMITS.points),
     }))
     .filter((job) => job.role && onSite(job.company || job.role))
     .sort(newestFirst)
@@ -99,9 +132,9 @@ export function editCV(draft: any, portfolio: any): CV {
   const projects = list(draft.projects)
     .map((project) => ({
       name: text(project.name),
-      what: numbersHold(text(project.what)) ? text(project.what) : '',
+      what: numbersHold(text(project.what)) ? prose(project.what) : '',
       tools: texts(project.tools)
-        .filter((tool) => onSite(tool) && squash(tool) !== squash(text(project.name)))
+        .filter((tool) => names(tool) && squash(tool) !== squash(text(project.name)))
        .slice(0, LIMITS.tools),
       link: hrefs.find((href) => href.replace(/\/$/, '') === text(project.link).replace(/\/$/, '')) ?? '',
       year: date(project.year),
@@ -115,7 +148,7 @@ export function editCV(draft: any, portfolio: any): CV {
     .map((group) => ({
       group: text(group.group),
       items: texts(group.items)
-        .filter((skill) => onSite(skill) && !seen.has(squash(skill)) && seen.add(squash(skill)))
+        .filter((skill) => names(skill) && !seen.has(squash(skill)) && seen.add(squash(skill)))
         .slice(0, LIMITS.skillsPerGroup),
     }))
     .filter((group) => group.items.length)
@@ -139,7 +172,7 @@ export function editCV(draft: any, portfolio: any): CV {
     website: text(portfolio.url),
     github: profile('github'),
     linkedin: profile('linkedin'),
-    summary: numbersHold(text(draft.summary)) ? text(draft.summary) : '',
+    summary: numbersHold(text(draft.summary)) ? prose(draft.summary) : '',
     experience,
     projects,
     skills,

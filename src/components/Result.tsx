@@ -17,7 +17,8 @@ function fitToPage(page: Document) {
     set(fit);
     return page.body.getBoundingClientRect().height <= room;
   };
-  for (let fit = 1.12; fit >= 0.86; fit -= 0.02) if (fits(fit)) return;
+  // Whole percentages, because adding up 0.02s drifts and skips the last step. 84% is about 8pt text.
+  for (let percent = 112; percent >= 84; percent -= 2) if (fits(percent / 100)) return;
   set(1);
 }
 

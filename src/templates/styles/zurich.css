@@ -13,12 +13,14 @@ h1 span { display: block; }
 .columns section { margin-top: 24px; }
 h2 { font-size: 19px; font-weight: 800; letter-spacing: -.025em; line-height: 1.2; border-top: 1px solid #111; padding: 8px 0 0 calc(var(--label) + var(--gap)); margin-bottom: 6px; background: linear-gradient(#e2231a, #e2231a) 0 0 / var(--bar, var(--label)) 5px no-repeat; }
 /* Where and when hang in the margin, level with the job they belong to. */
-main .entry { grid-template-columns: var(--label) minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: var(--gap); margin-top: 11px; }
+main .entry { grid-template-columns: var(--label) minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: var(--gap); margin-top: 11px; }
 main .entry > h3 { grid-area: 1 / 2; font-size: 14px; font-weight: 700; }
 main .meta, main .tools { display: block; grid-area: 1 / 1 / span 2; font-weight: 500; line-height: 1.45; }
 main .meta .when { color: #666; font-weight: 400; }
 main .entry > .when { grid-area: 1 / 3; color: #666; }
 main .entry > ul, main .entry > .what { grid-area: 2 / 2 / auto / span 2; }
+main .entry > .link { grid-area: 3 / 2 / auto / span 2; }
+main .meta, main .tools { grid-row-end: span 3; }
 main .entry > .org { grid-area: 2 / 2; color: #666; }
 .meta .place { display: none; }
 main .brief { margin-top: 8px; }

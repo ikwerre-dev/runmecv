@@ -13,7 +13,7 @@
     {{#if cv.role}}<p class="role">{{cv.role}}</p>{{/if}}
   </div>
   <ul class="contact">
-    {{#each contact}}<li>{{#if href}}<a href="{{href}}">{{label}}</a>{{else}}{{label}}{{/if}}</li>{{/each}}
+    {{#each contact}}<li>{{#if lead}}<b>{{lead}}:</b> {{/if}}{{#if href}}<a href="{{href}}">{{label}}</a>{{else}}{{label}}{{/if}}</li>{{/each}}
   </ul>
 </header>
 {{#if cv.summary}}<section class="summary" aria-label="Profile"><p>{{cv.summary}}</p></section>{{/if}}
@@ -47,6 +47,7 @@
     {{#if year}}<p class="when">{{year}}</p>{{/if}}
     {{#if what}}<p class="what">{{what}}</p>{{/if}}
     {{#if tools}}<p class="tools">{{join tools ", "}}</p>{{/if}}
+    {{#if (safe link)}}<p class="link"><a href="{{safe link}}">{{bare link}}</a></p>{{/if}}
   </article>
   {{/each}}
   </div>

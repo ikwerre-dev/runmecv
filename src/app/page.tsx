@@ -4,9 +4,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState } from "react";
 import Result from "@/components/Result";
 import Stage, { type Phase } from "@/components/Stage";
+import { STYLES, type StyleId } from "@/data/styles";
 import { toPieces, type Piece } from "@/utils/pieces";
 
-const STYLES = ["Google", "Apple", "ATS-Friendly", "Academic", "Executive"];
 const INDUSTRIES = ["Tech", "Finance", "Healthcare", "Education", "Creative"];
 
 async function post(path: string, body: unknown) {
@@ -23,7 +23,7 @@ async function post(path: string, body: unknown) {
 export default function Home() {
   const [phase, setPhase] = useState<Phase | "done">("idle");
   const [link, setLink] = useState("");
-  const [style, setStyle] = useState(STYLES[0]);
+  const [style, setStyle] = useState<StyleId>(STYLES[0].id);
   const [industry, setIndustry] = useState(INDUSTRIES[0]);
   const [review, setReview] = useState(true);
   const [error, setError] = useState("");
@@ -72,12 +72,12 @@ export default function Home() {
       false,
       async () => (await post("/api/read-portfolio", { url })).scrapedData,
       (scrapedData) =>
-        post("/api/generate-resume", { scrapedData, resumeFormat: style, targetIndustry: industry, needsReview: review }),
+        post("/api/generate-resume", { scrapedData, style, targetIndustry: industry, needsReview: review }),
     );
   };
 
   const showSample = () => {
-    const load = fetch("/api/sample").then((response) => {
+    const load = fetch(`/api/sample?style=${style}`).then((response) => {
       if (!response.ok) throw new Error("The sample didn't load. Try again.");
       return response.json();
     });
@@ -112,7 +112,7 @@ export default function Home() {
       </header>
 
       {phase === "done" ? (
-        <Result data={result} sample={sample} onReset={reset} />
+        <Result data={result} sample={sample} style={style} onStyle={setStyle} onReset={reset} />
       ) : (
         <Stage phase={phase} link={host} from={from} pieces={pieces} ready={!!result} onGathered={() => setPhase("done")} />
       )}
@@ -164,8 +164,8 @@ export default function Home() {
             </p>
 
             <div className="mt-3 flex flex-wrap items-center justify-center gap-x-6 text-sm text-soft">
-              <Pick id="style" label="Style" value={style} options={STYLES} onChange={setStyle} />
-              <Pick id="industry" label="For" value={industry} options={INDUSTRIES} onChange={setIndustry} />
+              <Pick id="style" label="Style" value={style} options={STYLES} onChange={(id) => setStyle(id as StyleId)} />
+              <Pick id="industry" label="For" value={industry} options={INDUSTRIES.map((name) => ({ id: name, name }))} onChange={setIndustry} />
               <label className="flex h-11 cursor-pointer items-center gap-2">
                 <input id="review" type="checkbox" checked={review} onChange={(e) => setReview(e.target.checked)} className="size-4 accent-ink" />
                 Review my site too
@@ -195,7 +195,7 @@ function Pick({
   id: string;
   label: string;
   value: string;
-  options: string[];
+  options: readonly { id: string; name: string }[];
   onChange: (value: string) => void;
 }) {
   return (
@@ -203,7 +203,7 @@ function Pick({
       {label}
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="h-full bg-transparent font-medium text-ink [field-sizing:content]">
         {options.map((option) => (
-          <option key={option}>{option}</option>
+          <option key={option.id} value={option.id}>{option.name}</option>
         ))}
       </select>
     </label>

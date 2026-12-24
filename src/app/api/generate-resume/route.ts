@@ -4,7 +4,7 @@ import { renderResume } from '@/services/render';
 import { analyzePortfolio } from '@/services/portfolioAnalysis';
 import { scrapePortfolio } from '@/services/scraper';
 import { rateLimit } from '@/utils/rateLimit';
-import templates from '@/data/resumeTemplates.json';
+import { isStyle, STYLES } from '@/data/styles';
 
 export const maxDuration = 300;
 
@@ -26,13 +26,12 @@ export async function POST(request: Request) {
   const {
     portfolioUrl,
     scrapedData: alreadyScraped,
-    resumeFormat = 'Google',
+    style = STYLES[0].id,
     needsReview = false,
     targetIndustry = 'Tech',
-    colorScheme = 'Professional',
   } = input;
 
-  if (!Object.hasOwn(templates, resumeFormat)) {
+  if (!isStyle(style)) {
     return NextResponse.json({ success: false, error: 'Unknown CV style.' }, { status: 400 });
   }
 
@@ -43,7 +42,7 @@ export async function POST(request: Request) {
     const scrapedData = alreadyScraped ?? (await scrapePortfolio(portfolioUrl));
 
     const [resumeContent, portfolioAnalysis] = await Promise.all([
-      generateResume(scrapedData, { resumeFormat, targetIndustry, colorScheme }),
+      generateResume(scrapedData, { targetIndustry }),
       // The review is an extra: losing it should not lose the CV.
       needsReview
         ? analyzePortfolio(scrapedData, { targetIndustry }).catch((error) => {
@@ -53,7 +52,7 @@ export async function POST(request: Request) {
         : null,
     ]);
 
-    const html = renderResume(resumeContent, resumeFormat);
+    const html = renderResume(resumeContent, style);
 
     return NextResponse.json({
       success: true,

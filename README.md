@@ -16,7 +16,7 @@ I was too lazy to write a resume, so I cooked this for my fellow lazy devs.
 
 ## What you get
 
-- **A finished CV** in one of five styles: Google, Apple, ATS-Friendly, Academic or Executive.
+- **A finished CV** in five layouts: Zurich, Milan, Copenhagen, Berlin and New York. Switch between them on the results page without writing it again.
 - **Aimed at your field:** tech, finance, healthcare, education or creative.
 - **A review of your site**, with a score. It's on by default, and you can turn it off.
 - **A PDF with real, selectable text**, saved from your browser's print window.
@@ -56,8 +56,8 @@ Open http://localhost:3000. No key yet? **See a sample** on the home page still 
 
 1. **Read.** [headless-chicken](https://github.com/ikwerre-dev/headless-chicken) opens the portfolio, runs its JavaScript and pulls out the text, projects, skills and links.
 2. **Write.** The model you picked on [Cencori](https://cencori.com) turns that into a CV, and reviews the site if you asked for it.
-3. **Check.** Contact details that don't appear on the site are removed, so the AI can't make up an email address.
-4. **Lay out.** The CV goes into a [Handlebars](https://handlebarsjs.com) template, ready to print.
+3. **Check.** Employers, projects, tools, years, numbers and contact details that don't appear on the site are removed. Duplicates go too, and long lists are cut.
+4. **Lay out.** The strongest section goes first, for example projects when the site only lists job titles. A [Handlebars](https://handlebarsjs.com) template draws it, scaled to fit one A4 page where it can.
 
 The site itself is [Next.js](https://nextjs.org), Tailwind CSS and Framer Motion.
 
@@ -86,11 +86,15 @@ These keep one person from using up your AI credit:
 
 Change them in [`src/utils/rateLimit.ts`](src/utils/rateLimit.ts). They're counted in memory, so they reset on restart, and each running copy of the app counts separately. Visitors are told apart by the address your proxy passes on, so keep the app behind one you trust, such as Cloudflare.
 
-## Add your own style
+## Add your own layout
 
-1. Add a template to `src/templates`, such as `minimal.hbs`.
-2. Describe it in `src/data/resumeTemplates.json` under the matching name, `Minimal`.
-3. Add that name to `STYLES` in `src/app/page.tsx`.
+Every layout shares one template, `src/templates/cv.hbs`, so a new one is only a stylesheet.
+
+1. Add it to `src/templates/styles`, such as `tokyo.css`.
+2. Add `tokyo` to `STYLES` in `src/data/styles.ts`.
+3. Add its Google Fonts to `FONTS` in `src/services/render.ts`.
+
+What goes in a CV, and how much of it, is set in `src/services/cv.ts`.
 
 ## Made by
 

@@ -86,5 +86,5 @@ export async function scrapePortfolio(url: string) {
   const text: string = (extract.text ?? '').slice(0, 20_000);
   if (!text.trim()) throw new ReadError("We opened that site but found no text on it, so there's nothing to write up.");
 
-  return { ...site, text, metrics: { readMs: visit.elapsed_ms, ...counts } };
+  return { ...site, url, text, metrics: { readMs: visit.elapsed_ms, ...counts } };
 }

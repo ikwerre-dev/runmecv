@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{cv.name}} CV</title>
+<link rel="stylesheet" href="{{fonts}}">
+<style>{{{css}}}</style>
+</head>
+<body class="{{style}}{{#if full}} full{{/if}}">
+<header>
+  <div class="who">
+    <h1>{{#each names}}<span>{{this}}</span> {{/each}}</h1>
+    {{#if cv.role}}<p class="role">{{cv.role}}</p>{{/if}}
+  </div>
+  <ul class="contact">
+    {{#each contact}}<li>{{#if href}}<a href="{{href}}">{{label}}</a>{{else}}{{label}}{{/if}}</li>{{/each}}
+  </ul>
+</header>
+{{#if cv.summary}}<section class="summary" aria-label="Profile"><p>{{cv.summary}}</p></section>{{/if}}
+<div class="columns{{#unless side}} wide{{/unless}}">
+  <main>{{#each main}}{{> section this cv=../cv}}{{/each}}</main>
+  {{#if side}}<aside>{{#each side}}{{> section this cv=../cv}}{{/each}}</aside>{{/if}}
+</div>
+</body>
+</html>
+
+{{#*inline "section"}}
+<section class="{{kind}}">
+<h2>{{title}}</h2>
+{{#if (is kind "experience")}}
+  {{#each cv.experience}}
+  <article class="entry{{#unless points}} brief{{/unless}}">
+    <h3>{{role}}</h3>
+    <div class="meta">
+      {{#if company}}<p class="org">{{company}}{{#if location}}<span class="place">, {{location}}</span>{{/if}}</p>{{/if}}
+      {{#if (dates start end)}}<p class="when">{{dates start end}}</p>{{/if}}
+    </div>
+    {{#if points}}<ul>{{#each points}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+  </article>
+  {{/each}}
+{{/if}}
+{{#if (is kind "projects")}}
+  <div class="list">
+  {{#each cv.projects}}
+  <article class="entry">
+    <h3>{{#if (safe link)}}<a href="{{safe link}}">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+    {{#if year}}<p class="when">{{year}}</p>{{/if}}
+    {{#if what}}<p class="what">{{what}}</p>{{/if}}
+    {{#if tools}}<p class="tools">{{join tools ", "}}</p>{{/if}}
+  </article>
+  {{/each}}
+  </div>
+{{/if}}
+{{#if (is kind "skills")}}
+  <dl>{{#each cv.skills}}<div>{{#if group}}<dt>{{group}}</dt>{{/if}}<dd>{{join items ", "}}</dd></div>{{/each}}</dl>
+{{/if}}
+{{#if (is kind "education")}}
+  {{#each cv.education}}
+  <article class="entry">
+    <h3>{{#if what}}{{what}}{{else}}{{where}}{{/if}}</h3>
+    {{#if what}}{{#if where}}<p class="org">{{where}}</p>{{/if}}{{/if}}
+    {{#if (dates start end)}}<p class="when">{{dates start end}}</p>{{/if}}
+    {{#if note}}<p class="what">{{note}}</p>{{/if}}
+  </article>
+  {{/each}}
+{{/if}}
+{{#if items}}
+  {{#each items}}
+  <article class="entry">
+    <h3>{{title}}</h3>
+    {{#if detail}}<p class="org">{{detail}}</p>{{/if}}
+    {{#if year}}<p class="when">{{year}}</p>{{/if}}
+  </article>
+  {{/each}}
+{{/if}}
+{{#if (is kind "languages")}}
+  <dl class="spoken">{{#each cv.languages}}<div><dt>{{language}}</dt>{{#if level}}<dd>{{level}}</dd>{{/if}}</div>{{/each}}</dl>
+{{/if}}
+</section>
+{{/inline}}

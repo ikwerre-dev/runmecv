@@ -1,0 +1,25 @@
+/* A fashion-magazine page: high-contrast serif, a large opening line, a slim side column. */
+body { font-family: "Instrument Sans", Helvetica, Arial, sans-serif; color: #1c1917; font-size: 12.5px; padding: 0 56px; --wine: #7b1e2e; }
+header { padding-top: 44px; text-align: center; }
+h1 { font-family: "Bodoni Moda", Didot, serif; font-size: 70px; font-weight: 500; letter-spacing: -.035em; line-height: .95; text-wrap: balance; }
+.role { font-family: "Bodoni Moda", Didot, serif; font-style: italic; font-size: 21px; color: var(--wine); margin-top: 10px; }
+.contact { text-wrap: balance; border-block: 1px solid #1c1917; margin-top: 22px; padding: 9px 0; font-size: 12px; }
+.contact li { margin: 0 11px; }
+.summary { padding: 26px 34px 4px; text-align: center; }
+.summary p { font-family: "Bodoni Moda", Didot, serif; font-size: 20px; line-height: 1.38; letter-spacing: -.01em; text-wrap: balance; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 184px; column-gap: 38px; margin-top: 24px; }
+aside { border-left: 1px solid #d9d2cb; padding-left: 22px; }
+section + section { margin-top: 22px; }
+.columns h2 { font-family: "Bodoni Moda", Didot, serif; font-size: 25px; font-weight: 500; font-style: italic; letter-spacing: -.02em; line-height: 1.1; color: var(--wine); margin-bottom: 9px; }
+aside h2 { font-size: 20px; margin-bottom: 7px; }
+.entry + .entry { margin-top: 13px; }
+.entry h3 { font-size: 14px; font-weight: 600; }
+aside .entry h3 { font-size: 12.5px; }
+.org, .when, .tools { color: #6b625a; }
+.when { font-size: 12px; line-height: 1.6; }
+.entry > ul { margin-top: 3px; }
+.tools { font-size: 12px; margin-top: 1px; }
+.brief + .brief { margin-top: 8px; }
+dl > div + div { margin-top: 9px; }
+dt { font-weight: 600; }
+dd { color: #49423c; line-height: 1.45; }

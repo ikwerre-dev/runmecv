@@ -2,44 +2,196 @@
   "scrapedData": {
     "title": "Ada Example",
     "description": "Frontend engineer who builds calm, fast interfaces.",
-    "headings": ["Ada Example", "Frontend engineer", "Selected work", "Pocket Ledger", "Tideline", "Open Recipes", "Experience", "Writing", "Say hello"],
+    "headings": [
+      "Ada Example",
+      "Frontend engineer",
+      "Selected work",
+      "Pocket Ledger",
+      "Tideline",
+      "Open Recipes",
+      "Experience",
+      "Writing",
+      "Say hello"
+    ],
     "links": [
-      { "text": "GitHub", "href": "https://github.com/example" },
-      { "text": "LinkedIn", "href": "https://linkedin.com/in/example" },
-      { "text": "Read the case study", "href": "https://ada.example/ledger" },
-      { "text": "ada@ada.example", "href": "mailto:ada@ada.example" }
+      {
+        "text": "GitHub",
+        "href": "https://github.com/example"
+      },
+      {
+        "text": "LinkedIn",
+        "href": "https://linkedin.com/in/example"
+      },
+      {
+        "text": "Read the case study",
+        "href": "https://ada.example/ledger"
+      },
+      {
+        "text": "ada@ada.example",
+        "href": "mailto:ada@ada.example"
+      }
     ],
     "mainContent": [
       "I build calm, fast interfaces for small product teams.",
       "Rebuilt checkout and cut page weight by half.",
       "Led the move from a legacy stack to React."
     ],
-    "technologies": ["TypeScript", "React", "Next.js", "Node.js", "CSS", "Figma"],
+    "technologies": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "CSS",
+      "Figma"
+    ],
     "projects": [
-      { "title": "Pocket Ledger", "description": "A budgeting app that works offline.", "link": "https://ada.example/ledger" },
-      { "title": "Tideline", "description": "Tide times for surfers, on one screen.", "link": "https://ada.example/tideline" },
-      { "title": "Open Recipes", "description": "A recipe format anyone can publish.", "link": "https://ada.example/recipes" }
-    ]
+      {
+        "title": "Pocket Ledger",
+        "description": "A budgeting app that works offline.",
+        "link": "https://ada.example/ledger"
+      },
+      {
+        "title": "Tideline",
+        "description": "Tide times for surfers, on one screen.",
+        "link": "https://ada.example/tideline"
+      },
+      {
+        "title": "Open Recipes",
+        "description": "A recipe format anyone can publish.",
+        "link": "https://ada.example/recipes"
+      }
+    ],
+    "url": "https://ada.example"
   },
   "resumeContent": {
-    "sections": {
-      "intro": { "title": "Professional Summary", "fields": [{ "name": "Ada Example", "email": "ada@ada.example", "location": "Port Harcourt", "portfolio_url": "ada.example", "summary": "Frontend engineer who builds calm, fast interfaces for small product teams. Comfortable from first sketch to release, with a habit of making pages lighter." }] },
-      "links": { "title": "Online Presence", "fields": [{ "github": "github.com/example", "linkedin": "linkedin.com/in/example", "portfolio_url": "ada.example" }] },
-      "experience": { "title": "Work Experience", "fields": [
-        { "company": "Example Studio", "position": "Senior Frontend Engineer", "duration": "2023 to now", "achievements": "Rebuilt checkout and cut page weight by half. Set up the shared component library." },
-        { "company": "Sample & Sons", "position": "Frontend Engineer", "duration": "2020 to 2023", "achievements": "Led the move from a legacy stack to React." }
-      ] },
-      "skills": { "title": "Technical Skills", "grouping": [{ "Programming": ["TypeScript", "React", "Next.js", "Node.js", "CSS"], "Tools": ["Figma", "Git", "Playwright"], "Soft Skills": ["Mentoring", "Clear writing"] }] },
-      "projects": { "title": "Featured Projects", "fields": [
-        { "name": "Pocket Ledger", "description": "A budgeting app that works offline.", "technologies": "React, IndexedDB" },
-        { "name": "Tideline", "description": "Tide times for surfers, on one screen.", "technologies": "Next.js" },
-        { "name": "Open Recipes", "description": "A recipe format anyone can publish.", "technologies": "TypeScript, Node.js" }
-      ] },
-      "certifications": { "title": "Certifications", "fields": [] },
-      "languages": { "title": "Languages", "fields": [{ "language": "English", "proficiency": "Fluent" }] },
-      "awards": { "title": "Awards & Recognition", "fields": [] },
-      "education": { "title": "Education", "fields": [{ "degree": "BSc Computer Science", "institution": "Example University", "duration": "2016 to 2020" }] }
-    }
+    "name": "Ada Example",
+    "role": "Senior Frontend Engineer",
+    "location": "Port Harcourt, Nigeria",
+    "email": "ada@ada.example",
+    "phone": "",
+    "website": "https://ada.example",
+    "github": "https://github.com/example",
+    "linkedin": "https://linkedin.com/in/example",
+    "summary": "Frontend engineer who makes slow, cluttered products feel calm and fast. Halved the weight of a busy checkout, then built the component library the whole team now ships with.",
+    "experience": [
+      {
+        "role": "Senior Frontend Engineer",
+        "company": "Example Studio",
+        "location": "Remote",
+        "start": "Mar 2023",
+        "end": "Present",
+        "points": [
+          "Rebuilt the checkout and cut its page weight by half.",
+          "Set up the shared component library used by every product team.",
+          "Mentor two junior engineers through weekly pairing."
+        ]
+      },
+      {
+        "role": "Frontend Engineer",
+        "company": "Sample & Sons",
+        "location": "Lagos",
+        "start": "Jun 2020",
+        "end": "Feb 2023",
+        "points": [
+          "Led the move from a legacy stack to React, one page at a time.",
+          "Wrote the first automated tests for the customer dashboard."
+        ]
+      },
+      {
+        "role": "Web Developer",
+        "company": "Placeholder Press",
+        "location": "Lagos",
+        "start": "2019",
+        "end": "2020",
+        "points": [
+          "Built the publisher's first mobile-friendly storefront."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Pocket Ledger",
+        "what": "Budgeting app for freelancers that keeps working offline and syncs when the network returns.",
+        "tools": [
+          "React",
+          "IndexedDB"
+        ],
+        "link": "https://ada.example/ledger",
+        "year": "2025"
+      },
+      {
+        "name": "Tideline",
+        "what": "Tide times for surfers on a single screen, readable in bright sun.",
+        "tools": [
+          "Next.js"
+        ],
+        "link": "https://ada.example/tideline",
+        "year": "2024"
+      },
+      {
+        "name": "Open Recipes",
+        "what": "Free recipe format that any cook can publish and any app can read.",
+        "tools": [
+          "TypeScript",
+          "Node.js"
+        ],
+        "link": "https://ada.example/recipes",
+        "year": "2022"
+      }
+    ],
+    "skills": [
+      {
+        "group": "Frontend",
+        "items": [
+          "TypeScript",
+          "React",
+          "Next.js",
+          "CSS"
+        ]
+      },
+      {
+        "group": "Backend",
+        "items": [
+          "Node.js",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "group": "Design and testing",
+        "items": [
+          "Figma",
+          "Playwright"
+        ]
+      }
+    ],
+    "education": [
+      {
+        "what": "BSc Computer Science",
+        "where": "Example University",
+        "start": "2016",
+        "end": "2020",
+        "note": ""
+      }
+    ],
+    "publications": [],
+    "certifications": [],
+    "awards": [
+      {
+        "title": "Best Small App",
+        "detail": "Example Web Awards",
+        "year": "2025"
+      }
+    ],
+    "languages": [
+      {
+        "language": "English",
+        "level": "Fluent"
+      },
+      {
+        "language": "Igbo",
+        "level": "Native"
+      }
+    ]
   },
   "portfolioAnalysis": null
 }

@@ -2,14 +2,34 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { STYLES, type StyleId } from "@/data/styles";
 
-const PAGE_WIDTH = 794; // A4 at 96dpi
+// A4 at 96dpi
+const PAGE_WIDTH = 794;
+const PAGE_HEIGHT = 1123;
+const PAGE_MARGIN = 46; // the 12mm bottom margin set in base.css
 
-export default function Result({ data, sample, onReset }: { data: any; sample: boolean; onReset: () => void }) {
+/** Scales a CV that is a little too long, or a little short, so it fills one page. Longer ones run on to a second. */
+function fitToPage(page: Document) {
+  const room = PAGE_HEIGHT - PAGE_MARGIN - 4;
+  const set = (fit: number) => page.body.style.setProperty("--fit", String(fit));
+  const fits = (fit: number) => {
+    set(fit);
+    return page.body.getBoundingClientRect().height <= room;
+  };
+  for (let fit = 1.12; fit >= 0.86; fit -= 0.02) if (fits(fit)) return;
+  set(1);
+}
+
+type Props = { data: any; sample: boolean; style: StyleId; onStyle: (style: StyleId) => void; onReset: () => void };
+
+export default function Result({ data, sample, style, onStyle, onReset }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [scale, setScale] = useState(1);
-  const [height, setHeight] = useState(1123);
+  const [height, setHeight] = useState(PAGE_HEIGHT);
+  const [html, setHtml] = useState<string>(data.html);
+  const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -17,6 +37,31 @@ export default function Result({ data, sample, onReset }: { data: any; sample: b
     observer.observe(box.current!);
     return () => observer.disconnect();
   }, []);
+
+  // The content stays the same, so a new layout only needs drawing, not writing.
+  const restyle = async (next: StyleId) => {
+    setError("");
+    try {
+      const response = await fetch("/api/render-resume", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ resumeContent: data.resumeContent, style: next }),
+      });
+      if (!response.ok) throw new Error();
+      setHtml((await response.json()).html);
+      onStyle(next);
+    } catch {
+      setError("That layout didn't load. Try again.");
+    }
+  };
+
+  const measure = async () => {
+    const page = frame.current?.contentDocument;
+    if (!page) return;
+    await page.fonts.ready;
+    fitToPage(page);
+    setHeight(Math.max(PAGE_HEIGHT, Math.ceil(page.body.getBoundingClientRect().height) + PAGE_MARGIN));
+  };
 
   const copy = async () => {
     await navigator.clipboard.writeText(JSON.stringify(data.resumeContent, null, 2));
@@ -41,10 +86,10 @@ export default function Result({ data, sample, onReset }: { data: any; sample: b
         <iframe
           ref={frame}
           title="Your CV"
-          srcDoc={data.html}
+          srcDoc={html}
           // No scripts can run in here; the page only measures and prints it.
           sandbox="allow-same-origin allow-modals"
-          onLoad={() => setHeight(Math.max(1123, frame.current?.contentDocument?.documentElement.scrollHeight ?? 0))}
+          onLoad={measure}
           style={{ width: PAGE_WIDTH, height, transform: `scale(${scale})`, transformOrigin: "0 0" }}
         />
       </motion.div>
@@ -68,6 +113,25 @@ export default function Result({ data, sample, onReset }: { data: any; sample: b
               Use another link
             </button>
           </div>
+
+          <fieldset className="mt-7">
+            <legend className="font-semibold">Layout</legend>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {STYLES.map((option) => (
+                <button
+                  key={option.id}
+                  aria-pressed={option.id === style}
+                  onClick={() => restyle(option.id)}
+                  className="h-11 rounded-full border border-rule px-4 text-sm font-medium transition-colors hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+                >
+                  {option.name}
+                </button>
+              ))}
+            </div>
+            <p aria-live="polite" className="mt-3 text-sm text-soft">
+              {error || STYLES.find((option) => option.id === style)?.about}
+            </p>
+          </fieldset>
 
       </motion.aside>
 

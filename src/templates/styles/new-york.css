@@ -1,0 +1,31 @@
+/* The American one-page resume: a single column in reading order, nothing a parser can trip on. */
+body { font-family: "PT Serif", Georgia, serif; color: #15181d; padding: 0 60px; font-size: 13px; line-height: 1.45; --navy: #14325c; }
+header { padding-top: 44px; text-align: center; }
+h1 { font-size: 40px; font-weight: 700; letter-spacing: -.025em; color: var(--navy); }
+.role { font-size: 16.5px; font-style: italic; margin-top: 6px; }
+.contact { text-wrap: balance; margin-top: 8px; font-size: 12.5px; }
+.contact li { margin: 0 10px; }
+.summary { margin-top: 16px; }
+.summary p { text-align: center; text-wrap: balance; }
+.columns section { margin-top: 17px; }
+.columns h2 { font-size: 16.5px; font-weight: 700; color: var(--navy); letter-spacing: -.01em; line-height: 1.25; border-bottom: 1.5px solid var(--navy); padding-bottom: 3px; margin-bottom: 7px; }
+.entry, aside .entry { display: grid; }
+.entry + .entry { margin-top: 10px; }
+.entry h3 { font-weight: 700; }
+.org { font-style: italic; }
+.when { font-style: italic; }
+.entry li { margin-top: 1px; }
+.tools { color: #4d5560; font-size: 12.5px; }
+/* A job with nothing said about it is one line, not three. */
+.brief, aside .entry { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0; }
+.brief .org, aside .entry > .org { grid-area: 1 / 2; }
+.brief .org::before, aside .entry > .org::before { content: ","; margin-right: 5px; font-style: normal; }
+.brief .when, aside .entry > .when { grid-area: 1 / 3; padding-left: 16px; }
+.brief + .brief, aside .entry + .entry { margin-top: 3px; }
+.columns dl { display: block; }
+.columns .spoken { display: flex; gap: 24px; }
+dl > div { display: flex; gap: 6px; }
+.columns dl > div + div { margin-top: 2px; }
+dt { font-weight: 700; flex: none; }
+dt::after { content: ":"; }
+.columns .spoken > div + div { margin-top: 0; }

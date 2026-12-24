@@ -1,0 +1,37 @@
+/* Shared by every layout: the page, print setup and plain structure.
+   Never use `position` on anything that holds text. Browsers paint positioned things last, so the PDF
+   would store that text at the end, where resume parsers read it away from the job it belongs to. */
+@page { size: A4; margin: 12mm 0; }
+/* The first page starts at the very top, so a coloured header can reach the edges. */
+@page :first { margin-top: 0; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* --fit is set by the page around the CV, to pull a CV that just spills over back onto one page. */
+body { zoom: var(--fit, 1); width: calc(794px / var(--fit, 1)); line-height: 1.5; font-size: 13px; font-kerning: normal; text-rendering: optimizeLegibility; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+/* Tight lettering shrinks the space so much that PDF readers join the names together. */
+h1 { line-height: 1; word-spacing: .14em; }
+h3 { font-size: 1em; line-height: 1.35; }
+.when { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.contact li { display: inline-block; }
+.contact li, .org, h3 { overflow-wrap: anywhere; }
+.columns.wide { display: block !important; }
+
+/* Title on the left, date on the right, everything else underneath. */
+.entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+.entry > *, .meta > * { grid-column: 1 / -1; }
+/* Lets a layout keep the employer and dates together, or place them apart. */
+.meta { display: contents; }
+.entry > h3 { grid-area: 1 / 1; }
+.entry .when { grid-area: 1 / 2; }
+.entry li { padding-left: 13px; text-indent: -13px; margin-top: 3px; }
+.entry li::before { content: ""; display: inline-block; vertical-align: .2em; width: 4px; height: 4px; margin-right: 9px; border-radius: 50%; background: #888; }
+aside .entry { display: block; }
+/* With no side column, short lists spread across the page. */
+.wide dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px 28px; }
+.wide dl > div + div { margin-top: 0; }
+
+h2 { break-after: avoid; }
+.entry, dl > div { break-inside: avoid; }

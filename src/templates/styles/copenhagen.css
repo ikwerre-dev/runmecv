@@ -1,0 +1,28 @@
+/* Scandinavian calm: one deep green band, generous space, projects as quiet cards. */
+body { font-family: "Albert Sans", "Segoe UI", Arial, sans-serif; color: #1b2b27; --green: #17443a; --tint: #edf3ee; }
+header { background: var(--green); color: #fff; padding: 40px 52px 34px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; }
+h1 { font-size: 46px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+.role { font-size: 18px; color: #f3c98b; margin-top: 10px; font-weight: 500; }
+.contact { font-size: 12px; line-height: 1.65; border-left: 1px solid rgb(255 255 255 / .3); padding-left: 20px; max-width: 250px; }
+.contact li { display: block; }
+.summary { background: var(--tint); padding: 20px 52px; }
+.summary p { font-size: 15px; line-height: 1.5; max-width: 640px; text-wrap: pretty; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 176px; column-gap: 40px; padding: 28px 52px 0; }
+section + section { margin-top: 24px; }
+.columns h2 { font-size: 17px; font-weight: 700; letter-spacing: -.015em; color: var(--green); margin-bottom: 10px; line-height: 1.2; }
+.experience .entry + .entry { margin-top: 14px; }
+.entry h3 { font-weight: 700; font-size: 13.5px; }
+.org, .when, .tools { color: #5a6d67; }
+.when { font-size: 12px; line-height: 1.6; }
+.entry > ul { margin-top: 2px; }
+.brief + .brief { margin-top: 9px; }
+.projects .list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.projects .entry { background: var(--tint); border-radius: 10px; padding: 12px 14px 13px; align-content: start; }
+/* An odd one out takes the whole row instead of leaving a hole. */
+.projects .entry:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.projects .what { font-size: 12.5px; line-height: 1.45; margin-top: 2px; }
+.projects .tools { font-size: 11.5px; margin-top: 5px; color: var(--green); font-weight: 600; }
+aside .entry + .entry { margin-top: 10px; }
+dl > div + div { margin-top: 9px; }
+dt { font-weight: 700; }
+dd { color: #40534d; line-height: 1.45; }

@@ -1,0 +1,34 @@
+/* Swiss poster typography: one strict grid, one typeface, one red. */
+body { font-family: "Inter Tight", Helvetica, Arial, sans-serif; color: #111; padding: 0 52px; --label: 148px; --gap: 24px; }
+header { padding-top: 46px; }
+h1 { font-size: 78px; font-weight: 800; letter-spacing: -.04em; line-height: .88; margin-left: -5px; }
+h1 span { display: block; }
+.full h1 { font-size: 62px; }
+.full h1 span { display: inline; }
+.full header { padding-top: 38px; }
+.role { font-size: 25px; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; color: #e2231a; margin-top: 16px; }
+.contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 24px; border-top: 3px solid #111; margin-top: 26px; padding-top: 10px; font-size: 12px; font-weight: 500; }
+.summary { padding: 24px 0 4px calc(var(--label) + var(--gap)); }
+.summary p { font-size: 17px; line-height: 1.4; font-weight: 500; letter-spacing: -.01em; text-wrap: pretty; }
+.columns section { margin-top: 24px; }
+h2 { font-size: 19px; font-weight: 800; letter-spacing: -.025em; line-height: 1.2; border-top: 1px solid #111; padding: 8px 0 0 calc(var(--label) + var(--gap)); margin-bottom: 6px; background: linear-gradient(#e2231a, #e2231a) 0 0 / var(--bar, var(--label)) 5px no-repeat; }
+/* Where and when hang in the margin, level with the job they belong to. */
+main .entry { grid-template-columns: var(--label) minmax(0, 1fr) auto; grid-template-rows: auto 1fr; column-gap: var(--gap); margin-top: 11px; }
+main .entry > h3 { grid-area: 1 / 2; font-size: 14px; font-weight: 700; }
+main .meta, main .tools { display: block; grid-area: 1 / 1 / span 2; font-weight: 500; line-height: 1.45; }
+main .meta .when { color: #666; font-weight: 400; }
+main .entry > .when { grid-area: 1 / 3; color: #666; }
+main .entry > ul, main .entry > .what { grid-area: 2 / 2 / auto / span 2; }
+main .entry > .org { grid-area: 2 / 2; color: #666; }
+.meta .place { display: none; }
+main .brief { margin-top: 8px; }
+main dl { display: block; margin-left: calc(var(--label) + var(--gap)); }
+main dl > div { display: flex; gap: 8px; margin-top: 3px; }
+dt { font-weight: 700; }
+
+/* The reference facts close the page as equal columns. */
+aside { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); column-gap: var(--gap); }
+aside h2 { padding-left: 0; --bar: 44px; }
+aside .entry + .entry, aside dl > div + div { margin-top: 8px; }
+aside h3 { font-weight: 700; }
+aside .org, aside .when, aside dd { color: #555; line-height: 1.45; }

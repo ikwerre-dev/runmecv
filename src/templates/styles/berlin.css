@@ -1,0 +1,36 @@
+/* Club-poster header over a German-style tabular career, drawn as a timeline. */
+body { font-family: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif; color: #141414; --yellow: #ffd21f; }
+header { background: var(--yellow); padding: 38px 48px 20px; }
+h1 { font-size: 74px; font-weight: 800; letter-spacing: -.045em; line-height: .86; margin-left: -4px; }
+.role { display: inline-block; background: #141414; color: #fff; font-size: 17px; font-weight: 600; line-height: 1; padding: 8px 12px 9px; margin-top: 18px; }
+.contact { text-wrap: balance; margin-top: 18px; font-size: 12.5px; font-weight: 600; }
+.contact li { margin-right: 22px; }
+.summary { padding: 24px 48px 0; }
+.summary p { font-size: 17px; line-height: 1.38; font-weight: 500; letter-spacing: -.01em; text-wrap: pretty; }
+.columns { display: grid; grid-template-columns: 178px minmax(0, 1fr); column-gap: 36px; padding: 26px 48px 0; }
+aside { grid-area: 1 / 1; }
+main { grid-area: 1 / 2; }
+section + section { margin-top: 24px; }
+.columns h2 { font-size: 21px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; margin-bottom: 11px; }
+main .experience .entry, main .education .entry { padding: 0 0 14px 22px; }
+.experience .entry::before, main .education .entry::before { content: ""; grid-area: 1 / 1; width: 11px; height: 11px; margin: 4px 0 0 -22px; border: 2.5px solid #141414; border-radius: 50%; background: var(--yellow); }
+.experience .entry::after, main .education .entry::after { content: ""; grid-column: 1; grid-row: 1 / span 3; width: 2px; margin: 17px 0 -16px -17.5px; background: #141414; }
+/* The line fills the first column, so the text needs its rows spelled out to share them. */
+main .experience .org, main .education .org { grid-row: 2; }
+main .experience ul, main .education .what { grid-row: 3; }
+main .entry:last-child { padding-bottom: 0 !important; }
+main .entry:last-child::after { display: none; }
+.projects .list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; }
+.projects .entry { border-top: 2.5px solid #141414; padding-top: 7px; align-content: start; }
+.projects .entry:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.projects .what { line-height: 1.42; }
+.entry h3 { font-size: 14.5px; font-weight: 700; letter-spacing: -.01em; }
+aside .entry h3 { font-size: 13px; }
+main .when { font-weight: 700; font-size: 12px; line-height: 1.6; }
+.org, aside .when, .tools { color: #5c5c5c; }
+.entry > ul { margin-top: 2px; }
+main .experience .brief { padding-bottom: 9px; }
+aside .entry + .entry { margin-top: 10px; }
+dl > div + div { margin-top: 10px; }
+dt { font-weight: 700; }
+dd { line-height: 1.45; color: #333; }

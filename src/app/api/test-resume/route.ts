@@ -21,12 +21,7 @@ export async function POST(request: Request) {
     console.log("✅ scrapping successful");
 
     // Generate resume content
-    const resumeContent = await generateResume(scrapedData, {
-      resumeFormat: 'Google',
-      portfolioFormat: 'Creative',
-      targetIndustry: 'Tech',
-      colorScheme: 'Professional'
-    });
+    const resumeContent = await generateResume(scrapedData, { targetIndustry: 'Tech' });
 
     // Analyze portfolio
     const portfolioAnalysis = await analyzePortfolio(scrapedData, {
@@ -37,7 +32,7 @@ export async function POST(request: Request) {
     console.log("✅ portfolio analysis successful");
 
     // Render the CV
-    const html = renderResume(resumeContent, 'Google');
+    const html = renderResume(resumeContent, 'zurich');
 
     const endTime = Date.now(); // End time
     const durationInSeconds = (endTime - startTime) / 1000; // Calculate duration in seconds
